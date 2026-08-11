@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(taskkill //F //IM chrome.exe)",
+      "Bash(node scripts/_nojs.mjs)"
+    ]
+  }
+}

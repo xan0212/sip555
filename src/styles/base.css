@@ -1,0 +1,100 @@
+:root{
+  --cream:#FFFDF6;
+  --cream-2:#F5F2E6;
+  --green:#496944;
+  --matcha:#6C9B53;
+  --thai:#E48849;
+  --tan:#CB975D;
+  --ink:#1C2118;
+  --rule:rgba(28,33,24,.14);
+
+  /* Secondary text.
+     The quiet greys here were set by eye between .38 and .6 alpha, which
+     measures 2.4–3.5:1 against cream — fine on a desk, gone on a phone held
+     outdoors, and short of the 4.5:1 WCAG asks of body text. Everything that
+     carries information now uses one of these two. .68 and .58 are not
+     arbitrary: the blend crosses 4.5:1 at roughly .63 on cream and .47 on ink,
+     and these sit far enough past that to survive sunlight.
+
+     Purely decorative type is exempt and stays quiet on purpose — see the
+     scroll cue in cup.css, which is the only one. */
+  --ink-sub:rgba(28,33,24,.68);      /* secondary text on cream — 5.6:1 */
+  --cream-sub:rgba(255,253,246,.58); /* secondary text on ink   — 5.8:1 */
+
+  /* --matcha is a 3.2:1 green: correct for dots, chips and focus rings, which
+     only need 3:1, but too light to set words in. This is the same hue taken
+     down to 5.2:1 for the tags that use it as type. */
+  --matcha-ink:#4F7539;
+
+  /* Fluid rhythm.
+     Sections used to be padded in vh — 16vh top and bottom, which on a phone
+     is about 270px of nothing per section and a very long scroll to reach the
+     address. Scaling with the width of the screen instead gives a phone a
+     tighter, faster page while a desktop keeps the generous whitespace. */
+  --section-y:clamp(72px,11vw,132px);
+  --pad-x:clamp(20px,5vw,32px);
+
+  /* Smallest comfortable touch target. Anything tappable clears this. */
+  --tap:44px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{
+  /* Safari inflates text in landscape without this, which breaks the
+     measured spacing of the pouring section. */
+  -webkit-text-size-adjust:100%;
+}
+
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:"Outfit",system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+
+  /* The display type is very large and set in vw; never let it push the
+     page sideways on a narrow phone. */
+  overflow-x:hidden;
+
+  /* The grey flash on tap reads as a bug on a site this considered. Focus
+     rings are kept for keyboards, below. */
+  -webkit-tap-highlight-color:transparent;
+}
+
+::selection{background:var(--matcha);color:var(--cream)}
+
+/* A long drink name must wrap rather than overflow. */
+h1,h2,h3,h4,p{overflow-wrap:break-word}
+
+.wrap{
+  max-width:1080px;
+  margin:0 auto;
+  /* max() keeps the text clear of the rounded corners and the notch when a
+     phone is held sideways. */
+  padding-left:max(var(--pad-x),env(safe-area-inset-left));
+  padding-right:max(var(--pad-x),env(safe-area-inset-right));
+}
+
+.lao{font-family:"Noto Sans Lao",sans-serif}
+
+/* ---------- story ---------- */
+
+.story{background:var(--green);color:var(--cream);padding:var(--section-y) 0}
+
+.story__lead{
+  font-family:"Archivo Black",sans-serif;
+  font-size:clamp(32px,8vw,52px);
+  line-height:.95;
+  letter-spacing:-.03em;
+  text-transform:uppercase;
+  margin-bottom:clamp(20px,5vw,28px);
+}
+
+.story__body{
+  font-size:clamp(16px,4.1vw,17px);
+  max-width:60ch;              /* a measure, not a pixel count — reads the same at any size */
+  color:rgba(255,253,246,.86);
+}
+.story__body p+p{margin-top:clamp(14px,3.5vw,18px)}

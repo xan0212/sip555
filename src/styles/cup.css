@@ -1,0 +1,279 @@
+/* ---------- scroll stage ---------- */
+
+.stage{position:relative;background:var(--cream)}
+
+.stage__cup{
+  position:-webkit-sticky;
+  position:sticky;
+  top:0;
+  height:100vh;
+  height:100svh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:1;
+}
+
+.stage__beats{
+  position:relative;
+  margin-top:-100vh;
+  margin-top:-100svh;
+  z-index:2;
+  pointer-events:none;
+}
+
+.beat{
+  min-height:100vh;
+  min-height:100svh;
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  justify-items:center;
+  text-align:center;
+  padding:6vh var(--pad-x);
+  padding:6svh max(var(--pad-x),env(safe-area-inset-right)) 6svh max(var(--pad-x),env(safe-area-inset-left));
+}
+
+.beat__top{align-self:start;will-change:opacity,transform}
+.beat__bottom{align-self:end;max-width:400px;will-change:opacity,transform}
+
+.beat__num{
+  font-family:"Noto Sans Lao",sans-serif;
+  font-weight:700;
+  font-size:28px;
+  line-height:1;
+  color:var(--matcha);
+  margin-bottom:14px;
+}
+
+.beat__name{
+  font-family:"Archivo Black",sans-serif;
+  font-size:clamp(42px,13.5vw,84px);
+  line-height:.82;
+  letter-spacing:-.03em;
+  text-transform:uppercase;
+}
+
+.beat__note{font-size:clamp(16px,4.2vw,17px);color:rgba(28,33,24,.72);text-wrap:pretty}
+
+.beat__tag{
+  display:block;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--matcha-ink);
+  margin-top:13px;
+}
+
+/* opener */
+
+.op__lao{font-family:"Noto Sans Lao",sans-serif;font-weight:700;font-size:26px;color:var(--green);line-height:1}
+
+.op__mark{
+  font-family:"Archivo Black",sans-serif;
+  font-size:clamp(64px,22vw,132px);
+  line-height:.8;
+  letter-spacing:-.045em;
+  color:var(--green);
+  margin-top:2px;
+}
+
+.op__gloss{font-size:12px;letter-spacing:.2em;margin-top:12px;color:var(--ink-sub)}
+
+/* Set small and letter-spaced, it costs the composition nothing and answers the
+   only question a stranger has. */
+.op__sell{
+  margin-top:10px;
+  font-size:clamp(10.5px,2.9vw,12px);
+  letter-spacing:.16em;
+  line-height:1.7;
+  color:var(--ink-sub);
+  max-width:26ch;
+  margin-inline:auto;
+}
+
+/* .stage__beats is pointer-events:none so the beats never eat a scroll — every
+   interactive thing inside one has to opt back in. */
+.op__row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px 14px;
+  flex-wrap:wrap;
+}
+
+.op__status{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  border:1px solid var(--rule);
+  border-radius:999px;
+  padding:0 18px;
+  min-height:var(--tap);
+  font-size:14px;
+  background:var(--cream);
+  color:var(--ink);
+  text-decoration:none;
+  pointer-events:auto;
+}
+.op__status:focus-visible{outline:2px solid var(--matcha);outline-offset:3px}
+
+.op__arrow{color:rgba(28,33,24,.55);transition:transform .3s cubic-bezier(.22,.61,.36,1)}
+
+.op__dot{width:7px;height:7px;border-radius:50%;background:var(--matcha);flex:0 0 auto}
+
+.op__rating{
+  font-size:13px;
+  color:var(--ink-sub);
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+
+/* The one deliberate exemption from --ink-sub. It's a decorative nudge, not
+   information: everything it points at is reachable without reading it, and
+   the pill and "Find us" beside it are the rows that must survive daylight. */
+.op__cue{margin-top:16px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:rgba(28,33,24,.38)}
+
+/* The quiet way out for someone who came for the address, not the pour. */
+.op__find{
+  display:inline-flex;
+  align-items:center;
+  /* The tap target is the box; the underline is on the text, so the two don't
+     drift 20px apart the way a border-bottom on a 44px box would. */
+  min-height:var(--tap);
+  margin-top:2px;
+  font-size:13px;
+  color:var(--ink-sub);
+  text-decoration:underline;
+  text-decoration-color:rgba(28,33,24,.45);
+  text-underline-offset:5px;
+  pointer-events:auto;
+  transition:color .25s ease,text-decoration-color .25s ease;
+}
+.op__find:focus-visible{outline:2px solid var(--matcha);outline-offset:3px}
+
+/* ---------- hero cup: real photography ---------- */
+
+.cupstage{
+  position:relative;
+  height:min(46vh,385px);
+  height:min(46svh,385px);
+  aspect-ratio:492/600;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+}
+
+.cupstage img.cupimg{
+  image-rendering:auto;
+  position:absolute;
+  left:50%;
+  bottom:0;
+  transform:translateX(-50%);
+  height:100%;
+  width:auto;
+  opacity:0;
+  transition:opacity .35s ease;
+  pointer-events:none;
+}
+.cupstage img.cupimg.on{opacity:1}
+
+.cupghost{
+  position:absolute;
+  inset:0;
+  opacity:.16;
+  filter:saturate(.25) brightness(1.12);
+}
+.cupghost img.cupimg.on{opacity:1}
+
+.cupfill{
+  position:absolute;
+  inset:0;
+  will-change:clip-path;
+}
+
+.cupstream{
+  position:absolute;
+  left:50%;
+  bottom:0;
+  transform:translateX(-50%);
+  height:100%;
+  width:auto;
+  overflow:visible;
+  pointer-events:none;
+}
+
+.cupshadow{
+  position:absolute;
+  left:50%;
+  bottom:-2%;
+  transform:translateX(-50%);
+  width:52%;
+  height:5%;
+  border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(28,33,24,.30) 0%, rgba(28,33,24,.10) 45%, transparent 72%);
+  filter:blur(3px);
+}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (min-width:860px){
+  .cupstage{height:min(50vh,385px)}
+}
+
+/* ---------- orientation ---------- */
+
+/* Tall screens. The cup is capped at 385px, so at 6svh of padding the two
+   blocks of text flew out to the very top and bottom and left the cup
+   stranded in a large empty middle. Pull them back in so they frame it. */
+@media (min-height:900px){
+  .beat{padding-top:13svh;padding-bottom:13svh}
+}
+
+/* Short portrait — SE-class phones, 667px and under.
+   The opener carries four lines of type above the cup and three rows below it,
+   and the cup is 46svh of the middle. On a tall phone that leaves room; at 667px
+   the two blocks close in on the rim from both sides. Give the cup a few svh
+   back and tighten the opener's own spacing — every row here is load-bearing, so
+   trim rather than drop. */
+@media (orientation:portrait) and (max-height:700px){
+  .cupstage{height:min(42svh,385px)}
+
+  .op__mark{font-size:clamp(58px,19vw,110px)}
+  .op__gloss{margin-top:9px}
+  .op__sell{margin-top:7px;font-size:10.5px;letter-spacing:.12em}
+  .op__row{gap:8px 12px}
+  .op__cue{margin-top:11px}
+}
+
+/* Short landscape. The headline and the cup were fighting over the same
+   middle of the screen, and the text ran past 100svh — which broke the even
+   spacing between beats, because each blurb is a different length. Stand the
+   cup to one side and run the words down the other: everything fits one
+   screen again, so the beats stay exactly a screen apart. */
+@media (orientation:landscape) and (max-height:640px){
+  .stage__cup{justify-content:flex-end;padding-right:7vw}
+
+  .beat{
+    justify-items:start;
+    text-align:left;
+    padding:5svh 50vw 5svh 7vw;
+  }
+
+  .beat__num{font-size:19px;margin-bottom:8px}
+  .beat__name{font-size:clamp(30px,6.4vw,54px)}
+  .beat__note{font-size:13px}
+  .beat__tag{margin-top:9px}
+  .beat__bottom{max-width:none}
+
+  .op__lao{font-size:19px}
+  .op__mark{font-size:clamp(48px,11vw,86px)}
+  .op__gloss{font-size:11px;margin-top:8px}
+  .op__cue{margin-top:12px}
+
+  /* The beat runs left-aligned here, so the opener's rows have to follow. */
+  .op__sell{margin-top:7px;margin-inline:0;max-width:36ch}
+  .op__row{justify-content:flex-start}
+
+  .cupstage{height:min(78svh,300px)}
+}

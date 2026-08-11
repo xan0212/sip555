@@ -1,0 +1,133 @@
+{
+  "_readme": [
+    "This is the menu. It is the only file you need to edit to change a drink.",
+    "",
+    "To add a drink:",
+    "  1. save its photo as public/images/drinks/<id>.webp",
+    "  2. add an entry to `drinks` below",
+    "",
+    "Or let the computer write the entry for you — one drink or a dozen:",
+    "  npm run drinks:add -- \"Peach Green Tea\" \"Blueberry Matcha\"",
+    "  npm run drinks:add -- --hero --category=matcha \"Ube Matcha\"",
+    "",
+    "Then check everything lines up:",
+    "  npm run check",
+    "",
+    "REQUIRED",
+    "  id       matches the photo filename, public/images/drinks/<id>.webp",
+    "  name     shown on the card, the detail panel and the pouring headline",
+    "  blurb    shown in the detail panel",
+    "",
+    "OPTIONAL",
+    "  category   any labels you like — the filter chips build themselves",
+    "  tag        the small line under the blurb",
+    "  available  set false to hide a drink without deleting it (seasonal)",
+    "  hero       true adds it to the pouring sequence at the top of the page",
+    "",
+    "OPTIONAL, hero drinks only. All three have sensible defaults, so a new",
+    "hero drink works without any of them — set them only to fine-tune.",
+    "  heroBlurb  different wording for the big pouring headline",
+    "  fillTo     % down the photo the drink reaches when full (default 4.5)",
+    "  tones      pour colours; otherwise averaged from the photo automatically"
+  ],
+
+  "drinks": [
+    {
+      "id": "iced-matcha",
+      "name": "Iced Matcha",
+      "category": ["matcha"],
+      "blurb": "Stone-milled Japanese matcha whisked to order with your choice of milk, balanced with our house-made vanilla syrup.",
+      "heroBlurb": "Stone-milled Japanese green tea, whisked with your choice of milk and balanced with our house-made vanilla syrup.",
+      "tag": "Ask for no sweetener",
+      "available": true,
+      "hero": true,
+      "fillTo": 8.3,
+      "tones": { "dark": "#797D00", "mid": "#999F42", "lite": "#C8CC79" }
+    },
+    {
+      "id": "cold-foam-matcha",
+      "name": "Cold Foam Matcha",
+      "category": ["matcha"],
+      "blurb": "The same matcha base, finished with a thick layer of cold foam that you drink straight through.",
+      "tag": "Don't stir it",
+      "available": true,
+      "hero": false
+    },
+    {
+      "id": "strawberry-matcha",
+      "name": "Strawberry Matcha",
+      "category": ["matcha"],
+      "blurb": "Strawberry through the bottom, matcha over the top. Sweet and grassy at the same time.",
+      "tag": "Seasonal favourite",
+      "available": true,
+      "hero": false
+    },
+    {
+      "id": "mango-matcha",
+      "name": "Mango Matcha",
+      "category": ["matcha"],
+      "blurb": "Mango at the base, matcha poured over. Stir it together or drink it in layers.",
+      "heroBlurb": "Fruit at the bottom, matcha poured over the top. Stir it together or drink it in layers.",
+      "tag": "House favourite",
+      "available": true,
+      "hero": true,
+      "fillTo": 3.7,
+      "tones": { "dark": "#70681B", "mid": "#A7A438", "lite": "#D9D58E" }
+    },
+    {
+      "id": "matcha-thai-tea",
+      "name": "Matcha Thai Tea",
+      "category": ["matcha", "tea"],
+      "blurb": "Thai tea below, matcha above. Two of our bases in one cup.",
+      "tag": "Best of both",
+      "available": true,
+      "hero": false
+    },
+    {
+      "id": "thai-tea",
+      "name": "Thai Tea",
+      "category": ["tea"],
+      "blurb": "Real black tea leaves brewed strong in-house, mixed with condensed milk for that signature richness.",
+      "heroBlurb": "Real black tea leaves brewed strong in-house, then mixed with condensed milk for that signature richness.",
+      "tag": "Born in Thailand's street markets",
+      "available": true,
+      "hero": true,
+      "fillTo": 3.0,
+      "tones": { "dark": "#E9B454", "mid": "#E3C389", "lite": "#E4CFA6" }
+    },
+    {
+      "id": "cold-foam-viet-coffee",
+      "name": "Cold Foam Viet Coffee",
+      "category": ["coffee"],
+      "blurb": "Phin-filter Vietnamese coffee under a cap of cold foam. Bold and smooth together.",
+      "tag": "Cold foam on top",
+      "available": true,
+      "hero": false
+    },
+    {
+      "id": "viet-coffee",
+      "name": "Viet Coffee",
+      "category": ["coffee"],
+      "blurb": "Dark roast slow-dripped through a phin filter, finished with condensed milk. Chocolatey and nutty.",
+      "heroBlurb": "Dark roast, slow-dripped through a phin filter and finished with condensed milk. Bold, chocolatey, nutty.",
+      "tag": "French in origin, Vietnamese in character",
+      "available": true,
+      "hero": true,
+      "fillTo": 3.0,
+      "tones": { "dark": "#D0A359", "mid": "#DEB78B", "lite": "#D3CCC1" }
+    }
+  ],
+
+  "addons": [
+    { "name": "Extra Matcha Shot", "icon": "star" },
+    { "name": "Oat Milk", "icon": "carton" },
+    { "name": "Cold Foam", "icon": "foam" },
+    { "name": "Extra Sweetness", "icon": "drop" }
+  ],
+
+  "categoryLabels": {
+    "matcha": "Matcha",
+    "tea": "Thai tea",
+    "coffee": "Coffee"
+  }
+}

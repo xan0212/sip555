@@ -1,0 +1,177 @@
+/* ---------- visit ---------- */
+
+.visit{background:var(--ink);color:var(--cream);padding:var(--section-y) 0}
+
+.visit__head{
+  font-family:"Archivo Black",sans-serif;
+  font-size:clamp(36px,9vw,60px);
+  line-height:.88;
+  text-transform:uppercase;
+  letter-spacing:-.03em;
+  margin-bottom:10px;
+}
+
+.visit__where{
+  font-size:clamp(15px,3.9vw,16px);
+  color:rgba(255,253,246,.62);
+  margin-bottom:clamp(24px,6vw,30px);
+}
+
+/* Roomier rows: the hours are the single most looked-up thing on the page,
+   and 40px rows were cramped to read at arm's length. */
+.hours{width:100%;font-size:clamp(15px,4vw,16px);border-collapse:collapse;max-width:420px}
+.hours td{padding:13px 0;border-bottom:1px solid rgba(255,253,246,.16)}
+.hours td+td{text-align:right;color:rgba(255,253,246,.72);font-variant-numeric:tabular-nums}
+
+.visit__addr{margin-top:clamp(24px,6vw,28px);font-size:clamp(17px,4.4vw,18px);line-height:1.5}
+.visit__hint{margin-top:8px;font-size:clamp(14px,3.7vw,15px);color:rgba(255,253,246,.6)}
+
+.quote{
+  margin-top:clamp(28px,7vw,34px);
+  padding-left:16px;
+  border-left:2px solid var(--matcha);
+  font-size:clamp(16px,4.2vw,17px);
+  color:rgba(255,253,246,.85);
+  max-width:46ch;
+}
+.quote span{display:block;margin-top:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-sub)}
+
+.social{margin-top:clamp(28px,7vw,34px);display:flex;gap:10px;flex-wrap:wrap}
+
+.social a{
+  color:var(--cream);
+  text-decoration:none;
+  border:1px solid rgba(255,253,246,.3);
+  border-radius:999px;
+  padding:0 22px;
+  min-height:var(--tap);
+  display:inline-flex;
+  align-items:center;
+  font-size:15px;
+  transition:background .2s ease,color .2s ease;
+}
+.social a:focus-visible{outline:2px solid var(--matcha);outline-offset:3px}
+
+.foot{padding:34px 0;font-size:13px;color:var(--cream-sub)}
+
+
+/* ---------- map ---------- */
+
+.map{
+  margin-top:clamp(24px,6vw,30px);border-radius:16px;overflow:hidden;
+  border:1px solid rgba(255,253,246,.14);background:#20281A;
+}
+
+.map__face{
+  position:relative;display:block;width:100%;
+  /* Taller crop on a phone: 16/10 of a 330px column is only 206px, which made
+     the pin and the label crowd each other. */
+  aspect-ratio:4/3;
+  padding:0;border:0;background:none;
+  cursor:pointer;overflow:hidden;
+}
+
+.map__grid{
+  position:absolute;inset:0;width:100%;height:100%;opacity:.75;
+  transition:opacity .4s ease, transform .6s cubic-bezier(.22,.61,.36,1);
+}
+
+.map__pin{
+  position:absolute;left:50%;top:50%;width:30px;
+  transform:translate(-50%,-72%);
+  filter:drop-shadow(0 5px 10px rgba(0,0,0,.45));
+  transition:transform .35s cubic-bezier(.34,1.4,.64,1);
+}
+.map__pin svg{width:100%;height:auto;display:block}
+
+.map__cue{
+  position:absolute;left:50%;bottom:16px;transform:translateX(-50%);
+  background:rgba(255,253,246,.94);color:var(--ink);
+  font-size:13px;font-weight:500;
+  padding:0 18px;
+  min-height:var(--tap);
+  display:inline-flex;align-items:center;
+  border-radius:999px;white-space:nowrap;
+}
+
+.map__face:focus-visible{outline:2px solid var(--matcha);outline-offset:3px}
+
+.map iframe{display:block;width:100%;aspect-ratio:4/3;border:0}
+
+@media (min-width:640px){
+  .map__face,.map iframe{aspect-ratio:16/10}
+}
+
+/* Full-width tap rows on a phone rather than two small underlined words. */
+.map__links{margin-top:12px;display:flex;gap:8px 18px;flex-wrap:wrap}
+.map__links a{
+  font-size:15px;color:rgba(255,253,246,.72);text-decoration:none;
+  min-height:var(--tap);
+  display:inline-flex;align-items:center;
+  border-bottom:1px solid rgba(255,253,246,.28);
+  transition:color .25s ease,border-color .25s ease;
+}
+.map__links a:focus-visible{outline:2px solid var(--matcha);outline-offset:3px}
+
+/* The map's hover motion is cancelled for reduced motion in chrome.css, which
+   loads last — the hover rules themselves live there too, and a copy here
+   would be overridden by them. */
+
+/* footer */
+.footer{
+  background:var(--ink);color:var(--cream);
+  /* Clear of the home indicator on a phone. */
+  padding:0 0 calc(44px + env(safe-area-inset-bottom));
+}
+.footer__grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:clamp(24px,6vw,30px);
+  padding-top:clamp(40px,9vw,52px);
+  border-top:1px solid rgba(255,253,246,.12);
+}
+/* Four stacked columns is a long tail on a wide screen. */
+@media (min-width:560px){
+  .footer__grid{grid-template-columns:repeat(2,1fr);gap:clamp(26px,5vw,34px)}
+}
+@media (min-width:860px){
+  .footer__grid{grid-template-columns:repeat(4,1fr)}
+}
+.footer__col h4{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--cream-sub);
+  margin-bottom:10px;
+}
+.footer__col p{
+  font-size:15px;
+  color:rgba(255,253,246,.8);
+  line-height:1.7;
+}
+.footer__col a{
+  /* Block-level, not inline: as inline-flex these ran together on one line
+     whenever the column was wide enough to hold two, which the four-link
+     Explore column made obvious. Full width also gives each one a thumb-sized
+     target across the whole column. */
+  display:flex;
+  align-items:center;
+  min-height:var(--tap);
+  font-size:15px;
+  color:rgba(255,253,246,.8);
+  text-decoration:none;
+  line-height:1.5;
+}
+.footer__col a:focus-visible{outline:2px solid var(--matcha);outline-offset:3px}
+.footer__base{
+  margin-top:clamp(28px,7vw,40px);
+  padding-top:22px;
+  border-top:1px solid rgba(255,253,246,.12);
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  font-size:12px;
+  color:var(--cream-sub);
+}

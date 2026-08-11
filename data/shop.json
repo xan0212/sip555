@@ -1,0 +1,58 @@
+{
+  "_readme": [
+    "Shop details. Change the hours here and the site updates everywhere —",
+    "the open/closed pill, the hours table and today's highlight all read from it.",
+    "",
+    "hours: 24-hour clock. null means closed that day.",
+    "NOTE: Google currently lists Saturday as opening at 8am while the Instagram",
+    "graphic says 10am. Confirm which is right and fix it in both places."
+  ],
+
+  "name": "555",
+  "phonetic": "[haa-haa-haa]",
+  "lao": "໕໕໕",
+
+  "address": {
+    "line1": "116 N 29th St, Suite A",
+    "line2": "Billings, Montana",
+    "postcode": "59101",
+    "inside": "We're inside Frae — head through and you'll find us.",
+    "lat": 45.7818305,
+    "lng": -108.5075332
+  },
+
+  "timezone": "America/Denver",
+
+  "hours": {
+    "0": null,
+    "1": null,
+    "2": [10, 16],
+    "3": [10, 16],
+    "4": [10, 16],
+    "5": [10, 16],
+    "6": [8, 16]
+  },
+
+  "links": {
+    "instagram": "https://instagram.com/sip.555",
+    "tiktok": "https://tiktok.com/@sip.555",
+    "email": "sip555team@gmail.com",
+    "directions": "https://www.google.com/maps/dir/?api=1&destination=116%20N%2029th%20St%2C%20Billings%2C%20MT%2059101",
+    "appleMaps": "https://maps.apple.com/?q=116%20N%2029th%20St,%20Billings,%20MT"
+  },
+
+  "hiring": {
+    "active": true,
+    "role": "Baristas",
+    "note": "Send a résumé and availability."
+  },
+
+  "review": {
+    "quote": "Best matcha in town.",
+    "source": "Google review · 4.9 from 23 reviews",
+
+    "_note": "score and count drive the rating beside the status pill at the top of the page. Update all three together.",
+    "score": 4.9,
+    "count": 23
+  }
+}

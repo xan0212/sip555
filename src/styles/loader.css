@@ -1,0 +1,97 @@
+/* ---------- loader ---------- */
+
+#loader{
+  position:fixed;
+  inset:0;
+  z-index:10000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+#loader.done{visibility:hidden;pointer-events:none}
+
+.loader__bg{
+  position:absolute;
+  inset:0;
+  background:var(--green);
+  transition:opacity .5s cubic-bezier(.4,0,.2,1);
+}
+#loader.flip .loader__bg{opacity:0}
+
+/* the mark hands off to the cup's printed logo */
+.loader__row{
+  transition:transform .62s cubic-bezier(.66,0,.28,1), opacity .62s ease;
+  transform-origin:50% 50%;
+  will-change:transform;
+}
+#loader.flip .loader__lao,
+#loader.flip .loader__gloss{
+  opacity:0;
+  transform:translateY(-6px);
+  transition:opacity .22s ease, transform .22s ease;
+  transition-delay:0s;
+}
+#loader.flip .loader__row{opacity:0}
+
+.loader__mark{
+  position:relative;
+  text-align:center;
+  line-height:1;
+}
+
+.loader__lao,
+.loader__gloss{
+  display:block;
+  opacity:0;
+  transform:translateY(8px);
+  transition:opacity .42s ease, transform .42s cubic-bezier(.22,.61,.36,1);
+}
+#loader.in .loader__lao{opacity:1;transform:none;transition-delay:.04s}
+#loader.in .loader__gloss{opacity:1;transform:none;transition-delay:.42s}
+
+.loader__lao{
+  font-family:"Noto Sans Lao",sans-serif;
+  font-weight:700;
+  font-size:20px;
+  color:rgba(255,253,246,.5);
+  margin-bottom:12px;
+}
+
+.loader__gloss{
+  margin-top:18px;
+  font-size:10px;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:rgba(255,253,246,.4);
+}
+
+.loader__row{display:flex;justify-content:center}
+
+.loader__digit{
+  position:relative;
+  display:block;
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .45s ease, transform .45s cubic-bezier(.22,.61,.36,1);
+  transition-delay:calc(.09s + var(--d) * .07s);
+}
+#loader.in .loader__digit{opacity:1;transform:none}
+
+.loader__ghost,.loader__fill{
+  display:block;
+  font-family:"Archivo Black",sans-serif;
+  font-size:clamp(66px,19vw,116px);
+  letter-spacing:-.045em;
+  line-height:.92;
+}
+.loader__ghost{color:rgba(255,253,246,.15)}
+
+.loader__fill{
+  position:absolute;
+  inset:0;
+  color:var(--cream);
+  clip-path:inset(100% 0 0 0);
+  -webkit-clip-path:inset(100% 0 0 0);
+}
+
+body.loading{overflow:hidden}

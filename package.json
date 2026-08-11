@@ -1,0 +1,19 @@
+{
+  "name": "sip555",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Website for 555 — matcha, thai tea and Viet coffee in Billings, Montana",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run check && vite build",
+    "preview": "vite preview",
+    "check": "node scripts/check-drinks.mjs",
+    "drinks:add": "node scripts/add-drink.mjs",
+    "format": "prettier --write \"**/*.{js,css,html,json}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3",
+    "vite": "^5.4.8"
+  }
+}

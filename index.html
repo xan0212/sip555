@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- 60 characters. Nobody is searching "555" yet, so the words that have to
+       earn the click are the drinks and the place, not the name. -->
+  <title>555 — Matcha, Thai Tea &amp; Viet Coffee · Downtown Billings, MT</title>
+  <meta name="description" content="Stone-milled Japanese matcha, thai tea brewed in-house and phin-filter Viet coffee. Inside Frae at 116 N 29th St, downtown Billings. Open Tue–Sat.">
+  <meta name="theme-color" content="#496944">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+
+  <meta property="og:title" content="555 [haa-haa-haa] — Matcha, Thai Tea &amp; Viet Coffee">
+  <meta property="og:description" content="Stone-milled Japanese matcha, thai tea brewed in-house and phin-filter Viet coffee. Inside Frae at 116 N 29th St, downtown Billings. Open Tue–Sat.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="555">
+  <meta property="og:url" content="https://sip555.com/">
+
+  <!-- Absolute, not root-relative. Scrapers fetch this from their own servers
+       and have nothing to resolve "/images/og.jpg" against, so the card came
+       out blank — which is what most people saw first, since the usual way this
+       site travels is a text message from a friend. -->
+  <meta property="og:image" content="https://sip555.com/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="555 — matcha, thai tea and Viet coffee, downtown Billings, Montana.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- iOS takes no SVG for the home screen. Without a PNG it saves a shrunken
+       screenshot of the page as the icon. -->
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="canonical" href="https://sip555.com/">
+
+  <!-- The first cup is built in JS, so the browser cannot discover it on its
+       own until the module graph resolves. Keep this in step with the first
+       hero:true drink in data/menu.json. -->
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+        href="/images/drinks/iced-matcha.webp">
+
+  <!-- Fonts load without blocking first paint.
+
+       Noto Sans Lao is requested separately with &text=, because the only Lao
+       on the site is the ten digits — ໕໕໕ and the numerals beside each drink.
+       The full family is 60.6KB for those seven shapes; subsetting takes it to
+       4.8KB. If real Lao words are ever added, drop the &text= parameter or
+       they will render in the fallback face. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@400;500;600&display=swap">
+  <link rel="stylesheet" media="print" onload="this.media='all'"
+        href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@400;500;600&display=swap">
+  <link rel="stylesheet" media="print" onload="this.media='all'"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;700&display=swap&text=%E0%BB%90%E0%BB%91%E0%BB%92%E0%BB%93%E0%BB%94%E0%BB%95%E0%BB%96%E0%BB%97%E0%BB%98%E0%BB%99">
+  <noscript>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@400;500;600&display=swap">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;700&display=swap&text=%E0%BB%90%E0%BB%91%E0%BB%92%E0%BB%93%E0%BB%94%E0%BB%95%E0%BB%96%E0%BB%97%E0%BB%98%E0%BB%99">
+  </noscript>
+
+  <!-- Fail-open curtain.
+       Deliberately inline and outside the module graph: if the bundle 404s,
+       throws on an old browser, or never arrives, initLoader() never runs and
+       nothing else can lift the loader — body.loading keeps overflow hidden and
+       the visitor sees a green screen forever. This is the one script that must
+       survive that, so it depends on nothing.
+
+       4s is well past the ~2s the real loader takes; on a healthy load this has
+       already been beaten to it and both operations are idempotent.
+
+       Raising the curtain is only half of it. The status pill, the scroll
+       reveals and the menu cards all start at opacity:0 waiting for JS to show
+       them, so a dead bundle would leave a blank page behind a lifted curtain.
+       `failopen` (chrome.css) shows them unconditionally. It is only set when
+       main.js never finished — otherwise a slow-but-healthy load would lose its
+       scroll reveals. -->
+  <script>
+    setTimeout(function () {
+      document.body.classList.remove('loading');
+      var l = document.getElementById('loader');
+      if (l) l.classList.add('done');
+      if (!window.__555_BOOTED) document.body.classList.add('failopen');
+    }, 4000);
+  </script>
+
+  <!-- Local business markup, so Google can read the hours and address -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "@id": "https://sip555.com/#shop",
+    "url": "https://sip555.com/",
+    "name": "555",
+    "alternateName": "555 haa-haa-haa",
+    "description": "Matcha, thai tea and Viet coffee in downtown Billings, Montana. Inside Frae.",
+    "image": "https://sip555.com/images/og.jpg",
+    "hasMenu": { "@id": "https://sip555.com/#menu" },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "116 N 29th St, Suite A",
+      "addressLocality": "Billings",
+      "addressRegion": "MT",
+      "postalCode": "59101",
+      "addressCountry": "US"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 45.7818305, "longitude": -108.5075332 },
+    "servesCuisine": ["Matcha", "Coffee", "Tea"],
+    "sameAs": [
+      "https://instagram.com/sip.555",
+      "https://tiktok.com/@sip.555"
+    ],
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "16:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "16:00" }
+    ]
+  }
+  </script>
+
+  <!-- The menu itself, as schema.org/Menu. Generated at build time from
+       data/menu.json by the plugin in vite.config.js — the drinks are rendered
+       by JavaScript, so this is the only copy of them a crawler can read
+       without executing scripts. Never hand-edit; edit the menu. -->
+  <!--menu-jsonld-->
+</head>
+<body class="loading">
+
+<div id="loader" role="status" aria-label="Loading">
+  <div class="loader__bg" id="loaderbg"></div>
+  <div class="loader__mark" id="loadermark">
+    <span class="loader__lao" id="loaderlao">&#3797;&#3797;&#3797;</span>
+    <div class="loader__row" id="loaderrow">
+      <span class="loader__digit" style="--d:0">
+        <span class="loader__ghost" aria-hidden="true">5</span>
+        <span class="loader__fill"  aria-hidden="true">5</span>
+      </span>
+      <span class="loader__digit" style="--d:1">
+        <span class="loader__ghost" aria-hidden="true">5</span>
+        <span class="loader__fill"  aria-hidden="true">5</span>
+      </span>
+      <span class="loader__digit" style="--d:2">
+        <span class="loader__ghost" aria-hidden="true">5</span>
+        <span class="loader__fill"  aria-hidden="true">5</span>
+      </span>
+    </div>
+    <span class="loader__gloss" id="loadergloss">[haa-haa-haa]</span>
+  </div>
+</div>
+
+
+
+<svg class="grain" aria-hidden="true"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+
+<nav class="nav" id="nav" aria-label="Primary">
+  <a class="nav__mark" href="#top" aria-label="555 — back to top">555</a>
+  <div class="nav__links">
+    <a href="#menu">Menu</a>
+    <a class="nav__hide" href="#story">Our story</a>
+    <a href="#visit">Visit</a>
+    <a class="nav__cta" href="https://maps.google.com/?cid=15147629897281840549" target="_blank" rel="noopener">Directions</a>
+  </div>
+</nav>
+
+<section class="stage" id="stage"><span id="top"></span>
+  <div class="stage__cup">
+    <div class="cupstage" id="cupstage">
+      <div class="cupshadow" id="cupshadow"></div>
+
+      <!-- the empty cup: the same photo, ghosted. clear plastic is nearly invisible. -->
+      <div class="cupghost" id="cupghost"></div>
+
+      <!-- the drink, revealed from the bottom as it pours -->
+      <div class="cupfill" id="cupfill"></div>
+
+      <svg class="cupstream" id="cupstream" viewBox="0 -34 246 334" aria-hidden="true"></svg>
+      <span class="sr" id="cupstate" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <div class="stage__beats" id="beats">
+
+    <article class="beat">
+      <div class="beat__top">
+        <p class="op__lao">໕໕໕</p>
+        <!-- The page had no h1 at all: the mark was a <p> and the first
+             headings on the page were drink names. The trailing span is the
+             same sentence the sell line below states visibly — it exists so the
+             one heading that matters isn't the bare string "555". -->
+        <h1 class="op__mark">555<span class="sr"> — matcha, thai tea and Viet coffee in downtown Billings, Montana</span></h1>
+        <p class="op__gloss">[haa-haa-haa] · Laotian</p>
+        <!-- A stranger's first question is "what is this place?". Answer it on
+             screen one, before the pour asks for three more screens of trust. -->
+        <p class="op__sell">matcha · thai tea · viet coffee — downtown billings</p>
+      </div>
+      <div></div>
+      <div class="beat__bottom">
+        <!-- The pill is the shortest path from interest to a visit, so it is a
+             link, not a label. status.js re-points it: directions while we're
+             open, the hours when we're not. -->
+        <div class="op__row">
+          <a class="op__status" id="statuspill" href="#visit">
+            <span class="op__dot"></span>
+            <span class="op__label" id="statuslabel">Open today until 4pm</span>
+            <span class="op__arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <p class="op__rating" id="herorating">4.9 &#9733; &middot; 23 reviews</p>
+        </div>
+        <p class="op__cue">scroll to pour</p>
+        <!-- Escape hatch: the pour is worth five screens to someone browsing and
+             five screens too many to someone who only wants the address. -->
+        <a class="op__find" href="#visit">Find us &rarr;</a>
+      </div>
+    </article>
+
+    <!-- The pouring sequence is built from data/menu.json by src/js/hero.js -->
+    <div id="fillzone"></div>
+
+  </div>
+</section>
+
+<section class="story" id="story" aria-labelledby="story-head">
+  <div class="wrap">
+    <h2 class="story__lead reveal" id="story-head">Two girls.<br>One idea.</h2>
+    <div class="story__body">
+      <p>We grew up with Asian flavors that felt like home, but too often they were overlooked. So we decided to bring them forward — bold, vibrant, and unapologetic.</p>
+      <p>555 began with a laugh. In Lao, "5" is ha. Three fives became haa-haa-haa. What started as an inside joke turned into a vision: sharing culture, joy, and flavor in every cup.</p>
+      <p>555 isn't just a drink. It's friendship. It's heritage. It's daring to start something with nothing to lose.</p>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu" aria-labelledby="menu-head">
+  <div class="wrap">
+    <h2 class="menu__head reveal" id="menu-head">The whole<br>menu</h2>
+    <p class="menu__sub reveal">Eight on the board, plus whatever&rsquo;s in season.</p>
+
+    <div class="filters" id="filters" role="group" aria-label="Filter the menu"></div>
+
+    <div class="menu__grid" id="menugrid"></div>
+
+    <div class="detail" id="detail" hidden>
+      <button class="detail__close" id="detailclose" type="button" aria-label="Close">&times;</button>
+      <div class="detail__img"><img id="detailimg" alt="" width="492" height="600"></div>
+      <div class="detail__text">
+        <h3 class="detail__name" id="detailname"></h3>
+        <p class="detail__body" id="detailbody"></p>
+        <p class="detail__tags" id="detailtags"></p>
+      </div>
+    </div>
+
+    <div class="addons reveal">
+      <span class="addons__label">Add Ons</span>
+      <div class="addons__grid">
+
+        <div class="addon">
+          <svg class="addon__icon" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 6 L39.6 24.3 L59.4 25.6 L44.2 38.4 L49 57.6 L32 47 L15 57.6 L19.8 38.4 L4.6 25.6 L24.4 24.3 Z" fill="#8B962D"/>
+          </svg>
+          <p class="addon__name">Extra Matcha<br>Shot</p>
+        </div>
+
+        <div class="addon">
+          <svg class="addon__icon" viewBox="0 0 64 64" aria-hidden="true">
+            <g fill="none" stroke="#1C2118" stroke-width="2.4" stroke-linejoin="round">
+              <path d="M18 22 L46 22 L46 58 L18 58 Z"/>
+              <path d="M18 22 L24 8 L40 8 L46 22"/>
+              <path d="M24 8 L24 22 M40 8 L40 22"/>
+              <path d="M28 11 L36 11 L36 17 L28 17 Z"/>
+            </g>
+            <text x="32" y="46" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="11" fill="#1C2118">MILK</text>
+          </svg>
+          <p class="addon__name">Oat Milk</p>
+        </div>
+
+        <div class="addon">
+          <svg class="addon__icon" viewBox="0 0 64 64" aria-hidden="true">
+            <g fill="#F2DAD3" stroke="#E2C0B7" stroke-width="1.1" stroke-linejoin="round">
+              <path d="M13 15 L19 15 L17.4 47 L14.6 47 Z"/>
+              <path d="M29 12 L35 12 L33.4 50 L30.6 50 Z"/>
+              <path d="M45 15 L51 15 L49.4 47 L46.6 47 Z"/>
+            </g>
+          </svg>
+          <p class="addon__name">Cold Foam</p>
+        </div>
+
+        <div class="addon">
+          <svg class="addon__icon" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 6 C32 6 50 30 50 41 C50 51.5 41.9 58 32 58 C22.1 58 14 51.5 14 41 C14 30 32 6 32 6 Z" fill="#1C2118"/>
+          </svg>
+          <p class="addon__name">Extra<br>Sweetness</p>
+        </div>
+
+      </div>
+    </div>
+
+    <p class="seasonal reveal">Seasonal specials rotate &mdash; peaches and cream, blueberry, and more. <a href="https://instagram.com/sip.555" target="_blank" rel="noopener">Check Instagram</a> for what&rsquo;s pouring today.</p>
+
+    <p class="menu__out reveal"><a href="#visit">See where to find us in downtown Billings &rarr;</a></p>
+  </div>
+</section>
+
+<section class="feed" id="lately" aria-labelledby="lately-head">
+  <div class="wrap">
+    <div class="feed__top">
+      <div>
+        <h2 class="feed__head reveal" id="lately-head">Lately</h2>
+        <p class="feed__sub reveal">New drinks, pop-ups and market dates land here first.</p>
+      </div>
+      <a class="feed__follow reveal" href="https://instagram.com/sip.555" target="_blank" rel="noopener">Follow @sip.555</a>
+    </div>
+
+    <div class="feed__grid" id="feedgrid" data-state="loading">
+      <div class="feed__cell is-skel"></div>
+      <div class="feed__cell is-skel"></div>
+      <div class="feed__cell is-skel"></div>
+      <div class="feed__cell is-skel"></div>
+      <div class="feed__cell is-skel"></div>
+      <div class="feed__cell is-skel"></div>
+    </div>
+
+    <p class="feed__note" id="feednote" hidden></p>
+  </div>
+</section>
+
+<section class="visit" id="visit" aria-labelledby="visit-head">
+  <div class="wrap">
+    <h2 class="visit__head reveal" id="visit-head">Come<br>find us</h2>
+    <p class="visit__where reveal">Downtown Billings, inside Frae.</p>
+
+    <table class="hours reveal" id="hourstable">
+      <tr data-d="0"><td>Sunday</td><td>Closed</td></tr>
+      <tr data-d="1"><td>Monday</td><td>Closed</td></tr>
+      <tr data-d="2,3,4,5"><td>Tuesday — Friday</td><td>10am — 4pm</td></tr>
+      <tr data-d="6"><td>Saturday</td><td>8am — 4pm</td></tr>
+    </table>
+
+    <p class="visit__addr reveal">116 N 29th St, Suite A<br>Billings, Montana</p>
+    <p class="visit__hint reveal">We're inside Frae — head through and you'll find us.</p>
+
+    <div class="map reveal" id="map">
+      <button class="map__face" id="mapface" type="button" aria-label="Load the map of 116 N 29th St, Billings">
+        <svg class="map__grid" viewBox="0 0 400 260" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="260" fill="#20281A"/>
+          <g stroke="#3C4A32" stroke-width="9" stroke-linecap="square">
+            <path d="M-10 62 H410 M-10 138 H410 M-10 212 H410"/>
+            <path d="M64 -10 V270 M168 -10 V270 M272 -10 V270 M352 -10 V270"/>
+          </g>
+          <g stroke="#2C3626" stroke-width="2">
+            <path d="M-10 100 H410 M-10 176 H410 M116 -10 V270 M220 -10 V270 M312 -10 V270"/>
+          </g>
+          <rect x="168" y="62" width="104" height="76" fill="#46583A" opacity="0.55"/>
+        </svg>
+        <span class="map__pin" aria-hidden="true">
+          <svg viewBox="0 0 24 32"><path d="M12 0C5.4 0 0 5.4 0 12c0 8.4 12 20 12 20s12-11.6 12-20c0-6.6-5.4-12-12-12z" fill="#6C9B53"/><circle cx="12" cy="12" r="4.6" fill="#FFFDF6"/></svg>
+        </span>
+        <span class="map__cue">Tap for the map</span>
+      </button>
+    </div>
+
+    <div class="map__links">
+      <a href="https://www.google.com/maps/dir/?api=1&amp;destination=116%20N%2029th%20St%2C%20Billings%2C%20MT%2059101" target="_blank" rel="noopener">Directions</a>
+      <a href="https://maps.apple.com/?q=116%20N%2029th%20St,%20Billings,%20MT" target="_blank" rel="noopener">Apple Maps</a>
+    </div>
+
+    <div class="quote">
+      Best matcha in town.
+      <span>Google review · 4.9 from 23 reviews</span>
+    </div>
+
+    <div class="social reveal">
+      <a href="https://instagram.com/sip.555">Instagram</a>
+      <a href="https://tiktok.com/@sip.555">TikTok</a>
+      <a href="mailto:sip555team@gmail.com">Email</a>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__col">
+        <h4>Visit</h4>
+        <p>116 N 29th St, Suite A<br>Billings, MT 59101</p>
+        <a href="https://maps.google.com/?cid=15147629897281840549" target="_blank" rel="noopener">Get directions</a>
+      </div>
+      <!-- Every internal link on the page used to sit in the top nav, which is
+           four links, one of them hidden on a phone. Descriptive anchor text,
+           and a way back up from the bottom of a very long scroll. -->
+      <nav class="footer__col" aria-label="Sections">
+        <h4>Explore</h4>
+        <a href="#menu">The whole menu</a>
+        <a href="#story">Our story</a>
+        <a href="#lately">Lately</a>
+        <a href="#visit">Hours and address</a>
+      </nav>
+      <div class="footer__col">
+        <h4>Follow</h4>
+        <a href="https://instagram.com/sip.555" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://tiktok.com/@sip.555" target="_blank" rel="noopener">TikTok</a>
+      </div>
+      <div class="footer__col">
+        <h4>Say hello</h4>
+        <a href="mailto:sip555team@gmail.com">sip555team@gmail.com</a>
+        <p>We&rsquo;re hiring baristas &mdash; send a r&eacute;sum&eacute; and availability.</p>
+      </div>
+    </div>
+    <div class="footer__base">
+      <span>&copy; 555 &middot; Billings, Montana</span>
+      <span class="lao">&#3797;&#3797;&#3797; [haa-haa-haa]</span>
+    </div>
+  </div>
+</footer>
+<script type="module" src="/src/js/main.js"></script>
+</body>
+</html>
